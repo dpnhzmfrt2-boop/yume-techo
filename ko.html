@@ -1510,15 +1510,15 @@ a { color: inherit; text-decoration: none; }
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">✅ 오늘 할 일</h2>
-            <button class="pill-btn" data-open="todo">＋ 追加</button>
+            <button class="pill-btn" data-open="todo">＋ 추가</button>
           </div>
           <div class="item-list" id="todayTodoList"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">💜 今일の약속</h2>
-            <button class="pill-btn" data-open="plan">＋ 追加</button>
+            <h2 class="card-title">💜 오늘 약속</h2>
+            <button class="pill-btn" data-open="plan">＋ 추가</button>
           </div>
           <div class="item-list" id="todayPlanList"></div>
         </div>
@@ -1553,11 +1553,11 @@ a { color: inherit; text-decoration: none; }
     <div class="grid-2 wide-split">
       <div class="card">
         <div class="cal-head">
-          <h2 class="cal-month" id="calMonthLabel">2026年12月</h2>
+          <h2 class="cal-month" id="calMonthLabel">2026년12월</h2>
           <div class="cal-nav">
-            <button id="calPrev" aria-label="前の月">‹</button>
+            <button id="calPrev" aria-label="이전 달">‹</button>
             <button id="calToday">今일</button>
-            <button id="calNext" aria-label="次の月">›</button>
+            <button id="calNext" aria-label="다음 달">›</button>
           </div>
         </div>
         <div class="legend-row">
@@ -1569,7 +1569,7 @@ a { color: inherit; text-decoration: none; }
           <span class="legend-chip"><i class="dot anniv"></i>기념일</span>
         </div>
         <div class="weekdays">
-          <span>일</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+          <span>일</span><span>월</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
@@ -1712,7 +1712,7 @@ a { color: inherit; text-decoration: none; }
           <div class="weather-icon" id="wIcon2">🌤️</div>
           <div>
             <div class="weather-temp" id="wTemp2">--°C</div>
-            <div class="weather-desc" id="wDesc2">大阪市の天気</div>
+            <div class="weather-desc" id="wDesc2">오사카시 날씨</div>
           </div>
         </div>
         <div class="weather-right" id="wRange2">최저 --° / 최고 --°<br>강수 --%</div>
@@ -1804,8 +1804,8 @@ a { color: inherit; text-decoration: none; }
   }
   function jpDate(s, withWeek = true) {
     const d = parseDate(s);
-    const w = ['일','月','火','水','木','金','土'][d.getDay()];
-    return `${d.getMonth()+1}月${d.getDate()}일${withWeek ? `(${w})` : ''}`;
+    const w = ['일','월','火','水','木','金','土'][d.getDay()];
+    return `${d.getMonth()+1}월${d.getDate()}일${withWeek ? `(${w})` : ''}`;
   }
   function uid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -2023,7 +2023,7 @@ a { color: inherit; text-decoration: none; }
         title: a.title,
         date: next,
         days,
-        sub: jpDate(next) + (a.annual ? ' · 毎年' : ''),
+        sub: jpDate(next) + (a.annual ? ' · 毎년' : ''),
         emoji: a.emoji || '🎂',
       });
     });
@@ -2054,7 +2054,7 @@ a { color: inherit; text-decoration: none; }
     if (cMin < sMin && (eMin - 1440) > cMin) cMin += 1440;
 
     if (cMin < sMin) {
-      return { mode: 'home', pct: 0, remainMin: sMin - cMin, reason: `남은 ${sMin - cMin}분で출근 (${shift.start}〜)` };
+      return { mode: 'home', pct: 0, remainMin: sMin - cMin, reason: `남은 ${sMin - cMin}분 후 출근 (${shift.start}〜)` };
     }
     if (cMin >= eMin) {
       return { mode: 'home', pct: 100, remainMin: 0, reason: `오늘 근무도 수고했어요! (${shift.end}퇴근)` };
@@ -2064,7 +2064,7 @@ a { color: inherit; text-decoration: none; }
     const remain = eMin - cMin;
     const pct = Math.min(100, Math.max(0, Math.round((elapsed / total) * 100)));
     if (remain <= 60) {
-      return { mode: 'almost', pct, remainMin: remain, reason: `남은 ${remain}분で퇴근! 손님도 한숨 돌렸어요 💛` };
+      return { mode: 'almost', pct, remainMin: remain, reason: `남은 ${remain}분 후 퇴근! 손님도 한숨 돌렸어요 💛` };
     }
     const rh = Math.floor(remain / 60), rm = remain % 60;
     return { mode: 'work', pct, remainMin: remain, reason: `COS 근무 중 · 남은 ${rh}시간${rm}분` };
@@ -2159,7 +2159,7 @@ a { color: inherit; text-decoration: none; }
       box.innerHTML = `<a class="news-card" href="${esc(fallbackUrl)}" target="_blank" rel="noopener"><div class="news-title">Yahoo! 환승안내에서 쇼지 → 신사이바시 최신 시각 보기 ↗</div><div class="news-meta"><span>센니치마에선 → 난바 → 미도스지선</span><span>약 20분 · 290엔</span></div></a>`;
       return;
     }
-    upd.textContent = `千일前線・난바乗換 · 업데이트 ${t.updated_label || ''}（5분ごと자동）`;
+    upd.textContent = `센니치마에선·난바 환승 · 업데이트 ${t.updated_label || ''} (5분마다 자동)`;
     box.innerHTML = t.routes.map(r => {
       const waitTxt = r.wait_min <= 0 ? '곧 퇴근発車' : `남은 ${r.wait_min}분`;
       return `
@@ -2182,7 +2182,7 @@ a { color: inherit; text-decoration: none; }
     const w = state.osaka?.weather;
     const icon = w?.emoji || '🌤️';
     const temp = (w && w.temp !== null && w.temp !== undefined) ? `${w.temp}°C` : '--°C';
-    const label = w?.label || '大阪の天気';
+    const label = w?.label || '오사카 날씨';
     const range = (w && w.min !== null && w.max !== null)
       ? `최저 ${w.min}° / 최고 ${w.max}°<br>강수 ${w.precip ?? '--'}%`
       : `최저 --° / 최고 --°<br>강수 --%`;
@@ -2200,7 +2200,7 @@ a { color: inherit; text-decoration: none; }
     const nextPay = getNextPayday();
 
     const shiftClass = shift?.type === 'work' ? 'kpi-work' : shift?.type === 'off' ? 'kpi-off' : '';
-    const shiftVal = shift?.type === 'work' ? '출근の일' : shift?.type === 'off' ? 'お휴무 🌿' : '未設定';
+    const shiftVal = shift?.type === 'work' ? '출근날' : shift?.type === 'off' ? '휴무 🌿' : '미설정';
     const shiftSub = shift?.type === 'work'
       ? `${shift.start || '--:--'} 〜 ${shift.end || '--:--'}`
       : shift?.type === 'off' ? '편하게 쉬는 하루 보내요' : '탭해서 등록할 수 있어요';
@@ -2208,19 +2208,19 @@ a { color: inherit; text-decoration: none; }
     document.getElementById('todayKpis').innerHTML = `
       <button class="kpi-card full ${shiftClass}" data-open-today-shift="1">
         <div>
-          <div class="kpi-label">今일のシフト</div>
+          <div class="kpi-label">오늘 근무</div>
           <div class="kpi-value">${shiftVal}</div>
           <div class="kpi-sub">${shiftSub}</div>
         </div>
         <span style="font-size:24px;">${shift?.type === 'work' ? '💼' : shift?.type === 'off' ? '🍵' : '＋'}</span>
       </button>
       <div class="kpi-card kpi-off">
-        <div class="kpi-label">다음 휴무まで</div>
+        <div class="kpi-label">다음 휴무까지</div>
         <div class="kpi-value">${nextOff ? (nextOff.days === 0 ? '今일！' : fmtDday(nextOff.days)) : '—'}</div>
-        <div class="kpi-sub">${nextOff ? jpDate(nextOff.date) : '휴무を登録してね'}</div>
+        <div class="kpi-sub">${nextOff ? jpDate(nextOff.date) : '휴무를 등록해 주세요'}</div>
       </div>
       <div class="kpi-card kpi-pay">
-        <div class="kpi-label">월급날まで</div>
+        <div class="kpi-label">월급날까지</div>
         <div class="kpi-value">${nextPay.days === 0 ? '今일！' : fmtDday(nextPay.days)}</div>
         <div class="kpi-sub">${jpDate(nextPay.date)}</div>
       </div>
@@ -2230,7 +2230,7 @@ a { color: inherit; text-decoration: none; }
     const todos = state.todos.filter(t => todoAppliesToDate(t, todayStr));
     const todoBox = document.getElementById('todayTodoList');
     if (!todos.length) {
-      todoBox.innerHTML = `<div class="empty-state">오늘 할 일はまだないよ 🌸</div>`;
+      todoBox.innerHTML = `<div class="empty-state">오늘 할 일이 아직 없어요 🌸</div>`;
     } else {
       todoBox.innerHTML = todos.map(t => {
         const done = isTodoDone(t, todayStr);
@@ -2250,14 +2250,14 @@ a { color: inherit; text-decoration: none; }
     const plans = state.plans.filter(p => p.date === todayStr).sort((a,b) => (a.time||'').localeCompare(b.time||''));
     const planBox = document.getElementById('todayPlanList');
     if (!plans.length) {
-      planBox.innerHTML = `<div class="empty-state">今일の약속はないよ。のんびりしようね ☕</div>`;
+      planBox.innerHTML = `<div class="empty-state">오늘 약속は없어요。의 んびりしようね ☕</div>`;
     } else {
       planBox.innerHTML = plans.map(p => `
         <button class="item-row plan" data-edit-plan="${p.id}">
           <span style="font-size:20px;">${p.important ? '⭐' : '💜'}</span>
           <div class="item-main">
             <div class="item-title">${esc(p.title)}</div>
-            <div class="item-meta">${esc([p.time, p.place].filter(Boolean).join(' · ') || '시간未設定')}</div>
+            <div class="item-meta">${esc([p.time, p.place].filter(Boolean).join(' · ') || '시간미설정')}</div>
           </div>
         </button>`).join('');
     }
@@ -2266,7 +2266,7 @@ a { color: inherit; text-decoration: none; }
     const ddays = getDdayItems().slice(0, 3);
     const ddayBox = document.getElementById('todayDdayList');
     if (!ddays.length) {
-      ddayBox.innerHTML = `<div class="empty-state">大切な약속や기념일を登録すると出るよ 🎀</div>`;
+      ddayBox.innerHTML = `<div class="empty-state">소중한 약속이나 기념일을 등록하면 여기에 떠요 🎀</div>`;
     } else {
       ddayBox.innerHTML = ddays.map(renderDdayRow).join('');
     }
@@ -2287,7 +2287,7 @@ a { color: inherit; text-decoration: none; }
 
   function renderCalendar() {
     const y = state.calYear, m = state.calMonth;
-    document.getElementById('calMonthLabel').textContent = `${y}年${m + 1}月`;
+    document.getElementById('calMonthLabel').textContent = `${y}년${m + 1}월`;
     const first = new Date(y, m, 1);
     const startOffset = first.getDay();
     const gridStart = new Date(y, m, 1 - startOffset);
@@ -2338,29 +2338,29 @@ a { color: inherit; text-decoration: none; }
     const shift = state.shifts[sd];
     if (shift?.type === 'work') {
       const hrs = calcHours(shift.start, shift.end, shift.breakMin);
-      items.push(`<button class="item-row work" data-open="shift"><span style="font-size:20px;">💼</span><div class="item-main"><div class="item-title">출근 ${esc(shift.start||'')}〜${esc(shift.end||'')}</div><div class="item-meta">実働 ${hrs.toFixed(1)}시간（休憩${shift.breakMin||0}분）</div></div></button>`);
+      items.push(`<button class="item-row work" data-open="shift"><span style="font-size:20px;">💼</span><div class="item-main"><div class="item-title">출근 ${esc(shift.start||'')}〜${esc(shift.end||'')}</div><div class="item-meta">実働 ${hrs.toFixed(1)}시간（휴게${shift.breakMin||0}분）</div></div></button>`);
     } else if (shift?.type === 'off') {
       items.push(`<button class="item-row off" data-open="shift"><span style="font-size:20px;">🌿</span><div class="item-main"><div class="item-title">お휴무</div><div class="item-meta">タップで変更</div></div></button>`);
     }
     if (isPayday(sd)) {
-      items.push(`<div class="item-row pay"><span style="font-size:20px;">💰</span><div class="item-main"><div class="item-title">월급날！</div><div class="item-meta">今月もおつかれさま ✨</div></div></div>`);
+      items.push(`<div class="item-row pay"><span style="font-size:20px;">💰</span><div class="item-main"><div class="item-title">월급날！</div><div class="item-meta">今월もおつかれさま ✨</div></div></div>`);
     }
     getAnnivsOnDate(sd).forEach(a => {
-      items.push(`<button class="item-row anniv" data-edit-anniv="${a.id}"><span style="font-size:20px;">${a.emoji||'🎂'}</span><div class="item-main"><div class="item-title">${esc(a.title)}</div><div class="item-meta">기념일${a.annual?' · 毎年':''}</div></div></button>`);
+      items.push(`<button class="item-row anniv" data-edit-anniv="${a.id}"><span style="font-size:20px;">${a.emoji||'🎂'}</span><div class="item-main"><div class="item-title">${esc(a.title)}</div><div class="item-meta">기념일${a.annual?' · 毎년':''}</div></div></button>`);
     });
     state.plans.filter(p => p.date === sd).forEach(p => {
-      items.push(`<button class="item-row plan" data-edit-plan="${p.id}"><span style="font-size:20px;">${p.important?'⭐':'💜'}</span><div class="item-main"><div class="item-title">${esc(p.title)}</div><div class="item-meta">${esc([p.time, p.place, p.memo].filter(Boolean).join(' · ') || 'タップで編集')}</div></div></button>`);
+      items.push(`<button class="item-row plan" data-edit-plan="${p.id}"><span style="font-size:20px;">${p.important?'⭐':'💜'}</span><div class="item-main"><div class="item-title">${esc(p.title)}</div><div class="item-meta">${esc([p.time, p.place, p.memo].filter(Boolean).join(' · ') || 'タップで수정')}</div></div></button>`);
     });
     state.todos.filter(t => todoAppliesToDate(t, sd)).forEach(t => {
       const done = isTodoDone(t, sd);
       items.push(`<div class="item-row todo"><button class="check-circle ${done?'done':''}" data-toggle-todo="${t.id}" data-date="${sd}">${done?'✓':''}</button><button class="item-main" data-edit-todo="${t.id}" style="text-align:left;padding:0;"><div class="item-title ${done?'done':''}">${esc(t.title)}</div><div class="item-meta">${t.repeat==='daily'?'매일':t.repeat==='weekly'?'매주':'할 일'}</div></button></div>`);
     });
-    document.getElementById('selectedDateList').innerHTML = items.length ? items.join('') : `<div class="empty-state">この일の약속はまだないよ 🌸</div>`;
+    document.getElementById('selectedDateList').innerHTML = items.length ? items.join('') : `<div class="empty-state">이 날의 약속は아직 없어요 🌸</div>`;
   }
 
   function renderShiftView() {
     const prefix = `${state.calYear}-${String(state.calMonth + 1).padStart(2, '0')}-`;
-    document.getElementById('shiftSummaryTitle').textContent = `💼 ${state.calMonth + 1}月のシフトまとめ`;
+    document.getElementById('shiftSummaryTitle').textContent = `💼 ${state.calMonth + 1}월 근무 요약`;
     let workDays = 0, offDays = 0, totalHours = 0;
     const monthShifts = [];
     Object.keys(state.shifts).sort().forEach(ds => {
@@ -2377,19 +2377,19 @@ a { color: inherit; text-decoration: none; }
 
     document.getElementById('shiftStats').innerHTML = `
       <div class="kpi-card kpi-work">
-        <div class="kpi-label">今月の출근</div>
+        <div class="kpi-label">이번 달 출근</div>
         <div class="kpi-value">${workDays}일</div>
         <div class="kpi-sub">휴무 ${offDays}일</div>
       </div>
       <div class="kpi-card kpi-plan">
         <div class="kpi-label">合計勤務시간</div>
         <div class="kpi-value">${totalHours.toFixed(1)}h</div>
-        <div class="kpi-sub">休憩ひいた시간</div>
+        <div class="kpi-sub">휴게시간 제외</div>
       </div>
       <div class="kpi-card kpi-pay">
         <div class="kpi-label">월급날</div>
-        <div class="kpi-value">毎月${state.settings.paydayDay}일</div>
-        <div class="kpi-sub">次の給料 ${fmtDday(getNextPayday().days)}</div>
+        <div class="kpi-value">毎월${state.settings.paydayDay}일</div>
+        <div class="kpi-sub">다음 월급 ${fmtDday(getNextPayday().days)}</div>
       </div>
     `;
 
@@ -2408,7 +2408,7 @@ a { color: inherit; text-decoration: none; }
     }
     const todoListEl = document.getElementById('shiftTodoList');
     if (!filtered.length) {
-      todoListEl.innerHTML = `<div class="empty-state">当てはまる할 일がないよ ✨</div>`;
+      todoListEl.innerHTML = `<div class="empty-state">해당하는 할 일이 없어요 ✨</div>`;
     } else {
       todoListEl.innerHTML = filtered.map(t => {
         const refDate = (state.todoFilter === 'selected' || state.todoFilter === 'today') ? targetRef : todayStr;
@@ -2428,7 +2428,7 @@ a { color: inherit; text-decoration: none; }
     // Month shift list
     const mBox = document.getElementById('monthShiftList');
     if (!monthShifts.length) {
-      mBox.innerHTML = `<div class="empty-state">今月のシフトはまだ登録されていないよ</div>`;
+      mBox.innerHTML = `<div class="empty-state">今월의 シフトはまだ登録されてい없어요</div>`;
     } else {
       mBox.innerHTML = monthShifts.map(s => {
         const isW = s.type === 'work';
@@ -2450,7 +2450,7 @@ a { color: inherit; text-decoration: none; }
     const box = document.getElementById('ddayFullList');
     box.innerHTML = ddays.length
       ? ddays.map(renderDdayRow).join('')
-      : `<div class="empty-state">大切な약속や기념일がないよ。追加してみてね 🎀</div>`;
+      : `<div class="empty-state">大切な약속や기념일が없어요。추가してみてね 🎀</div>`;
 
     const aBox = document.getElementById('annivList');
     const sorted = [...state.annivs].sort((a,b) => diffDays(getUpcomingAnnivDate(a), todayStr) - diffDays(getUpcomingAnnivDate(b), todayStr));
@@ -2458,9 +2458,9 @@ a { color: inherit; text-decoration: none; }
       ? sorted.map(a => {
           const next = getUpcomingAnnivDate(a);
           const days = diffDays(next, todayStr);
-          return `<button class="item-row anniv" data-edit-anniv="${a.id}"><span style="font-size:21px;">${a.emoji||'🎂'}</span><div class="item-main"><div class="item-title">${esc(a.title)}</div><div class="item-meta">${jpDate(next)}${a.annual?' · 毎年':''}</div></div><div class="dday-badge ${days===0?'today':''}">${fmtDday(days)}</div></button>`;
+          return `<button class="item-row anniv" data-edit-anniv="${a.id}"><span style="font-size:21px;">${a.emoji||'🎂'}</span><div class="item-main"><div class="item-title">${esc(a.title)}</div><div class="item-meta">${jpDate(next)}${a.annual?' · 毎년':''}</div></div><div class="dday-badge ${days===0?'today':''}">${fmtDday(days)}</div></button>`;
         }).join('')
-      : `<div class="empty-state">まだ기념일がないよ 🎂</div>`;
+      : `<div class="empty-state">まだ기념일が없어요 🎂</div>`;
   }
 
 
@@ -2545,7 +2545,7 @@ a { color: inherit; text-decoration: none; }
     const bucket = getTempBucket(temp);
     const weatherLine = (temp !== null && temp !== undefined)
       ? `지금 오사카 ${temp}°C · ${w.label || ''} · 강수 ${precip}%`
-      : '天気が未取得のため肌寒い일基準で提案中';
+      : '天気が未取得의 ため肌寒い일基準で提案中';
     document.getElementById('outfitWeatherLabel').textContent = weatherLine;
 
     const picked = [];
@@ -2583,7 +2583,7 @@ a { color: inherit; text-decoration: none; }
     const neutrals = colors.filter(c => /블랙|黒|화이트|白|베이지|그레이|브라운|茶|크림|アイボリー|ネイビー/.test(c));
     if (colors.length) {
       if (colors.length <= 3 && neutrals.length >= colors.length - 1) {
-        reasons.push(`🎨 <b>배색 근거: </b>${colors.join(' × ')}の${colors.length}색 이내로 맞춰 통일감 업! 차분하고 세련된 인상이에요.`);
+        reasons.push(`🎨 <b>배색 근거: </b>${colors.join(' × ')}의 ${colors.length}색 이내로 맞춰 통일감 업! 차분하고 세련된 인상이에요.`);
       } else {
         reasons.push(`🎨 <b>배색 근거: </b>사용 컬러는 ${colors.join('・')}. 베이스 컬러를 맞추면 더 깔끔해 보여요.`);
       }
@@ -2679,7 +2679,7 @@ a { color: inherit; text-decoration: none; }
         </div>
         <input type="file" id="clothPhotoInput" accept="image/*" style="display:none;">
       </div>
-      <div class="field"><label>이름</label><input type="text" id="fClothName" placeholder="例：베이지のトレンチコート" value="${esc(c.name)}"></div>
+      <div class="field"><label>이름</label><input type="text" id="fClothName" placeholder="例：베이지의 トレンチコート" value="${esc(c.name)}"></div>
       <div class="row-2">
         <div class="field"><label>카테고리</label>
           <select id="fClothCat">
@@ -2880,7 +2880,7 @@ a { color: inherit; text-decoration: none; }
           <div class="field"><label>출근시간</label><input type="time" id="fShiftStart" value="${cur.start || state.settings.defaultStart}"></div>
           <div class="field"><label>퇴근시간</label><input type="time" id="fShiftEnd" value="${cur.end || state.settings.defaultEnd}"></div>
         </div>
-        <div class="field"><label>休憩시간（분）</label><input type="number" id="fShiftBreak" min="0" max="240" step="15" value="${cur.breakMin ?? state.settings.defaultBreak}"></div>
+        <div class="field"><label>휴게시간（분）</label><input type="number" id="fShiftBreak" min="0" max="240" step="15" value="${cur.breakMin ?? state.settings.defaultBreak}"></div>
       </div>
       <div class="sheet-actions">
         <button class="primary-btn" id="saveShiftBtn">저장하기</button>
@@ -2921,16 +2921,16 @@ a { color: inherit; text-decoration: none; }
     const t = existing || { title: '', date: state.selectedDate, repeat: 'none' };
     openSheet(`
       <div class="sheet-head">
-        <h3 class="sheet-title">${existing ? '✅ 할 일を編集' : '✅ 할 일を追加'}</h3>
+        <h3 class="sheet-title">${existing ? '✅ 할 일を수정' : '✅ 할 일を추가'}</h3>
         <button class="icon-btn" id="closeSheetBtn">✕</button>
       </div>
       <div class="field"><label>内容</label><input type="text" id="fTodoTitle" placeholder="例：お買い物に行く" value="${esc(t.title)}"></div>
       <div class="field"><label>시작일 / 날짜</label><input type="date" id="fTodoDate" value="${t.date}"></div>
       <div class="field"><label>くり返し</label>
         <select id="fTodoRepeat">
-          <option value="none" ${t.repeat==='none'?'selected':''}>1回のみ</option>
+          <option value="none" ${t.repeat==='none'?'selected':''}>1回의 み</option>
           <option value="daily" ${t.repeat==='daily'?'selected':''}>매일</option>
-          <option value="weekly" ${t.repeat==='weekly'?'selected':''}>매주（この曜일）</option>
+          <option value="weekly" ${t.repeat==='weekly'?'selected':''}>매주（こ의 曜일）</option>
         </select>
       </div>
       <div class="sheet-actions">
@@ -2978,7 +2978,7 @@ a { color: inherit; text-decoration: none; }
     const p = existing || { title: '', date: state.selectedDate, time: '', place: '', memo: '', important: false };
     openSheet(`
       <div class="sheet-head">
-        <h3 class="sheet-title">${existing ? '💜 약속を編集' : '💜 약속を追加'}</h3>
+        <h3 class="sheet-title">${existing ? '💜 약속を수정' : '💜 약속を추가'}</h3>
         <button class="icon-btn" id="closeSheetBtn">✕</button>
       </div>
       <div class="field"><label>제목</label><input type="text" id="fPlanTitle" placeholder="例：友だちとランチ" value="${esc(p.title)}"></div>
@@ -3040,7 +3040,7 @@ a { color: inherit; text-decoration: none; }
     const a = existing || { title: '', date: state.selectedDate, annual: true, emoji: '🎂' };
     openSheet(`
       <div class="sheet-head">
-        <h3 class="sheet-title">${existing ? '🎂 기념일を編集' : '🎂 기념일を追加'}</h3>
+        <h3 class="sheet-title">${existing ? '🎂 기념일を수정' : '🎂 기념일を추가'}</h3>
         <button class="icon-btn" id="closeSheetBtn">✕</button>
       </div>
       <div class="field"><label>이름</label><input type="text" id="fAnnivTitle" placeholder="例：誕生일・기념일" value="${esc(a.title)}"></div>
@@ -3101,7 +3101,7 @@ a { color: inherit; text-decoration: none; }
   function openQuickPicker() {
     openSheet(`
       <div class="sheet-head">
-        <h3 class="sheet-title">＋ 何を追加する？</h3>
+        <h3 class="sheet-title">＋ 何を추가する？</h3>
         <button class="icon-btn" id="closeSheetBtn">✕</button>
       </div>
       <div class="item-list">
@@ -3131,13 +3131,13 @@ a { color: inherit; text-decoration: none; }
       </div>
       <div class="field"><label>매월 월급날 (일)</label><input type="number" id="fPayday" min="1" max="31" value="${state.settings.paydayDay}"></div>
       <div class="row-2">
-        <div class="field"><label>ふだんの출근</label><input type="time" id="fDefStart" value="${state.settings.defaultStart}"></div>
-        <div class="field"><label>ふだんの퇴근</label><input type="time" id="fDefEnd" value="${state.settings.defaultEnd}"></div>
+        <div class="field"><label>ふだん의 출근</label><input type="time" id="fDefStart" value="${state.settings.defaultStart}"></div>
+        <div class="field"><label>ふだん의 퇴근</label><input type="time" id="fDefEnd" value="${state.settings.defaultEnd}"></div>
       </div>
-      <div class="field"><label>ふだんの休憩（분）</label><input type="number" id="fDefBreak" min="0" max="240" step="15" value="${state.settings.defaultBreak}"></div>
+      <div class="field"><label>ふだん의 휴게（분）</label><input type="number" id="fDefBreak" min="0" max="240" step="15" value="${state.settings.defaultBreak}"></div>
       <button class="primary-btn" id="saveSettingsBtn" style="width:100%;margin-bottom:14px;">設定を保存</button>
 
-      <div class="field"><label>💾 データのバックアップ</label>
+      <div class="field"><label>💾 データ의 バックアップ</label>
         <div class="row-2">
           <button class="secondary-btn" id="btnExport">ファイルに書き出す</button>
           <button class="secondary-btn" id="btnImportTrigger">ファイルから復元</button>
@@ -3146,10 +3146,10 @@ a { color: inherit; text-decoration: none; }
       </div>
 
       <div class="field" style="margin-top:14px;">
-        <label>📱 ホーム画面に追加するには</label>
-        <div class="guide-step">1. Safariでこのページを開く</div>
-        <div class="guide-step">2. 画面下の「共有」ボタンをタップ</div>
-        <div class="guide-step">3. 「ホーム画面に追加」を選ぶとアイコンで使えるよ 🌸</div>
+        <label>📱 ホーム画面に추가するには</label>
+        <div class="guide-step">1. Safariでこ의 ページを開く</div>
+        <div class="guide-step">2. 画面下의 「共有」ボタンをタップ</div>
+        <div class="guide-step">3. 「ホーム画面に추가」を選ぶとアイコンで使えるよ 🌸</div>
       </div>
     `);
     document.getElementById('closeSheetBtn').onclick = closeSheet;
@@ -3222,12 +3222,12 @@ a { color: inherit; text-decoration: none; }
   // Fallback Osaka sample data (used only if backend unreachable)
   const FALLBACK_OSAKA = {
     news: [
-      { title: '【サンプル】大阪メトロ、年末年始の運行ダイヤをご案内', source: 'サンプル', link: 'https://www.osakametro.co.jp/', pub: '' },
-      { title: '【サンプル】御堂筋イルミネーション、冬の夜を彩るライトアップ開催中', source: 'サンプル', link: 'https://www.hikari-kyoen.com/', pub: '' },
+      { title: '【サンプル】大阪メトロ、년末년始의 運行ダイヤをご案内', source: 'サンプル', link: 'https://www.osakametro.co.jp/', pub: '' },
+      { title: '【サンプル】御堂筋イルミネーション、冬의 夜を彩るライトアップ開催中', source: 'サンプル', link: 'https://www.hikari-kyoen.com/', pub: '' },
     ],
     events: [
-      { title: '【サンプル】大阪・光の饗宴 イルミネーションイベント', source: 'サンプル', link: 'https://www.hikari-kyoen.com/', pub: '' },
-      { title: '【サンプル】大阪城公園 冬のマルシェ＆キッチンカー', source: 'サンプル', link: 'https://www.osakacastlepark.jp/', pub: '' },
+      { title: '【サンプル】大阪・光의 饗宴 イルミネーションイベント', source: 'サンプル', link: 'https://www.hikari-kyoen.com/', pub: '' },
+      { title: '【サンプル】大阪城公園 冬의 マルシェ＆キッチンカー', source: 'サンプル', link: 'https://www.osakacastlepark.jp/', pub: '' },
     ],
     weather: { temp: null, min: null, max: null, precip: null, label: '取得できませんでした', emoji: '☁️' },
     is_sample_news: true,
