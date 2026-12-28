@@ -1861,9 +1861,68 @@ a { color: inherit; text-decoration: none; }
       const savedCloset = localStorage.getItem(KEYS.closet);
       if (savedCloset) state.closet = JSON.parse(savedCloset);
       else { seedSampleCloset(); }
+      applyTimeTree202701Migration();
     } catch (e) {
       seedSamples();
     }
+  }
+
+  // Real TimeTree schedule import (2026-12-27 ~ 2027-02-03)
+  function applyTimeTree202701Migration() {
+    const MIG_KEY = 'yume_timetree_202701_v1';
+    if (localStorage.getItem(MIG_KEY)) return;
+
+    const realShifts = {
+      '2026-12-27': { type: 'work', start: '10:30', end: '19:30', breakMin: 60 },
+      '2026-12-29': { type: 'work', start: '09:00', end: '18:00', breakMin: 60 },
+      '2026-12-30': { type: 'work', start: '10:30', end: '19:30', breakMin: 60 },
+      '2026-12-31': { type: 'work', start: '08:30', end: '17:30', breakMin: 60 },
+      '2027-01-04': { type: 'work', start: '11:30', end: '20:30', breakMin: 60 },
+      '2027-01-05': { type: 'work', start: '11:30', end: '20:30', breakMin: 60 },
+      '2027-01-07': { type: 'work', start: '09:00', end: '18:00', breakMin: 60 },
+      '2027-01-08': { type: 'work', start: '09:00', end: '18:00', breakMin: 60 },
+      '2027-01-09': { type: 'work', start: '09:00', end: '18:00', breakMin: 60 },
+      '2027-01-11': { type: 'work', start: '11:30', end: '20:30', breakMin: 60 },
+      '2027-01-12': { type: 'work', start: '11:30', end: '20:30', breakMin: 60 },
+      '2027-01-13': { type: 'work', start: '11:00', end: '20:00', breakMin: 60 },
+      '2027-01-15': { type: 'work', start: '09:00', end: '18:00', breakMin: 60 },
+      '2027-01-16': { type: 'work', start: '09:00', end: '18:00', breakMin: 60 },
+    };
+    Object.assign(state.shifts, realShifts);
+
+    const realPlans = [
+      { id: 'tt-p-20261227-hani', title: '하니 수민', date: '2026-12-27', time: '', place: '', memo: 'TimeTreeから反映（元表記: 하니 수민大…）', important: false },
+      { id: 'tt-p-20261228-mei', title: 'めい', date: '2026-12-28', time: '', place: '', memo: 'TimeTreeから反映', important: false },
+      { id: 'tt-p-20270102-shuna', title: 'しゅうな', date: '2027-01-02', time: '', place: '', memo: 'TimeTreeから反映', important: false },
+      { id: 'tt-p-20270119-team', title: '&team ライブ', date: '2027-01-19', time: '', place: '', memo: 'TimeTreeから反映', important: true },
+      { id: 'tt-p-20270122-shuna', title: 'しゅうな', date: '2027-01-22', time: '', place: '', memo: 'TimeTreeから反映（1/22〜1/23）', important: true },
+      { id: 'tt-p-20270123-shuna', title: 'しゅうな', date: '2027-01-23', time: '', place: '', memo: 'TimeTreeから反映（1/22〜1/23）', important: false },
+      { id: 'tt-p-20270203-team', title: '&team ライブ', date: '2027-02-03', time: '', place: '', memo: 'TimeTreeから反映', important: true },
+    ];
+    for (const p of realPlans) {
+      if (!state.plans.some(x => x.id === p.id || (x.date === p.date && x.title === p.title))) {
+        state.plans.push(p);
+      }
+    }
+
+    const realAnnivs = [
+      { id: 'tt-a-0120', title: '記念日', date: '2027-01-20', annual: true, emoji: '💗' },
+      { id: 'tt-a-0122-shuna', title: 'しゅうな 誕生日', date: '2027-01-22', annual: true, emoji: '🎂' },
+    ];
+    for (const a of realAnnivs) {
+      if (!state.annivs.some(x => x.id === a.id || (x.date === a.date && x.title === a.title))) {
+        state.annivs.push(a);
+      }
+    }
+
+    // Remove placeholder sample items so real TimeTree data stands cleanly
+    state.plans = state.plans.filter(p => !['カフェでお茶デート', '年末のごはん会'].includes(p.title));
+    state.annivs = state.annivs.filter(a => !['ふたりで会えた日'].includes(a.title));
+
+    saveKey(KEYS.shifts, state.shifts);
+    saveKey(KEYS.plans, state.plans);
+    saveKey(KEYS.annivs, state.annivs);
+    try { localStorage.setItem(MIG_KEY, '1'); } catch (e) {}
   }
 
   function seedSamples() {
@@ -1892,6 +1951,11 @@ a { color: inherit; text-decoration: none; }
     saveKey(KEYS.todos, state.todos);
     saveKey(KEYS.plans, state.plans);
     saveKey(KEYS.annivs, state.annivs);
+    state.shifts = {};
+    state.plans = [];
+    state.annivs = [{ id: uid(), title: 'わたしの誕生日', date: '2027-05-27', annual: true, emoji: '🎂' }];
+    applyTimeTree202701Migration();
+    saveKey(KEYS.todos, state.todos);
     saveKey(KEYS.settings, state.settings);
     seedSampleCloset();
     try { localStorage.setItem(KEYS.init, '1'); } catch (e) {}
